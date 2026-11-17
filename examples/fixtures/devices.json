@@ -1,0 +1,47 @@
+{
+  "referenceTime": "2026-11-16T00:00:00.000Z",
+  "devices": [
+    {
+      "id": "dev-wj-001",
+      "name": "WJ-Gateway-01",
+      "status": "offline",
+      "lastSeenAt": "2026-11-14T23:00:00.000Z"
+    },
+    {
+      "id": "dev-wj-002",
+      "name": "Factory-WJ-Sensor-02",
+      "status": "offline",
+      "lastSeenAt": "2026-11-13T00:00:00.000Z"
+    },
+    {
+      "id": "dev-wj-boundary",
+      "name": "WJ-Exactly-24h",
+      "status": "offline",
+      "lastSeenAt": "2026-11-15T00:00:00.000Z"
+    },
+    {
+      "id": "dev-wj-recent",
+      "name": "WJ-Recent",
+      "status": "offline",
+      "lastSeenAt": "2026-11-15T01:00:00.000Z"
+    },
+    {
+      "id": "dev-wj-online",
+      "name": "WJ-Online",
+      "status": "online",
+      "lastSeenAt": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "dev-other",
+      "name": "AB-Gateway",
+      "status": "offline",
+      "lastSeenAt": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "dev-wj-lowercase",
+      "name": "wj-Lowercase",
+      "status": "offline",
+      "lastSeenAt": "2026-11-12T00:00:00.000Z"
+    }
+  ]
+}

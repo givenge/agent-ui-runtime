@@ -1,0 +1,837 @@
+[
+  {
+    "name": "发现设备能力",
+    "method": "describe",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "discover",
+      "instanceId": "devices-demo-1"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "discover",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "app": {
+          "id": "devices",
+          "name": "设备管理演示"
+        },
+        "nodes": [
+          {
+            "id": "devices",
+            "instanceId": "devices-node-1",
+            "role": "collection",
+            "description": "测试设备列表",
+            "available": true,
+            "actions": [
+              {
+                "id": "search",
+                "description": "按名称、在线状态和离线小时数查询设备",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "nameContains": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "online",
+                        "offline"
+                      ]
+                    },
+                    "offlineHoursGreaterThan": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "nameContains",
+                    "status",
+                    "offlineHoursGreaterThan"
+                  ],
+                  "additionalProperties": false
+                },
+                "resultSchema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "online",
+                          "offline"
+                        ]
+                      },
+                      "lastSeenAt": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "status",
+                      "lastSeenAt"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "sideEffect": false
+              },
+              {
+                "id": "details",
+                "description": "按唯一设备 ID 查看详情",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "resultSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "online",
+                        "offline"
+                      ]
+                    },
+                    "lastSeenAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "status",
+                    "lastSeenAt"
+                  ],
+                  "additionalProperties": false
+                },
+                "sideEffect": false
+              },
+              {
+                "id": "delete",
+                "description": "删除单台设备；执行前需要可信用户确认",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "resultSchema": {
+                  "type": "object",
+                  "properties": {
+                    "deletedId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "deletedId"
+                  ],
+                  "additionalProperties": false
+                },
+                "sideEffect": true,
+                "requiresApproval": true,
+                "requiresRevision": true
+              }
+            ]
+          }
+        ],
+        "cursor": {
+          "instanceId": "devices-demo-1",
+          "revision": 1,
+          "scopeVersion": 1
+        },
+        "truncated": false
+      }
+    }
+  },
+  {
+    "name": "读取已公开设备数量",
+    "method": "query",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "snapshot",
+      "instanceId": "devices-demo-1",
+      "nodeId": "devices",
+      "fields": [
+        "count"
+      ]
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "snapshot",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "nodes": [
+          {
+            "id": "devices",
+            "instanceId": "devices-node-1",
+            "state": {
+              "count": 7
+            }
+          }
+        ],
+        "cursor": {
+          "instanceId": "devices-demo-1",
+          "revision": 1,
+          "scopeVersion": 1
+        },
+        "truncated": false
+      }
+    }
+  },
+  {
+    "name": "执行筛选",
+    "method": "execute",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "search",
+      "instanceId": "devices-demo-1",
+      "nodeId": "devices",
+      "nodeInstanceId": "devices-node-1",
+      "actionId": "search",
+      "params": {
+        "nameContains": "WJ",
+        "status": "offline",
+        "offlineHoursGreaterThan": 24
+      }
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "search",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-search",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "search",
+          "status": "running",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787200000,
+          "observedRevision": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "查询筛选业务结果",
+    "method": "getOperation",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "search-result",
+      "instanceId": "devices-demo-1",
+      "operationId": "op-search"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "search-result",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-search",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "search",
+          "status": "succeeded",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787201000,
+          "observedRevision": 1,
+          "result": [
+            {
+              "id": "dev-wj-001",
+              "name": "WJ-Gateway-01",
+              "status": "offline",
+              "lastSeenAt": "2026-11-14T23:00:00.000Z"
+            },
+            {
+              "id": "dev-wj-002",
+              "name": "Factory-WJ-Sensor-02",
+              "status": "offline",
+              "lastSeenAt": "2026-11-13T00:00:00.000Z"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "查看设备 dev-wj-001 详情",
+    "method": "execute",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "details-1",
+      "instanceId": "devices-demo-1",
+      "nodeId": "devices",
+      "nodeInstanceId": "devices-node-1",
+      "actionId": "details",
+      "params": {
+        "id": "dev-wj-001"
+      }
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "details-1",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-details-1",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "details",
+          "status": "running",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787200000,
+          "observedRevision": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "查询设备 dev-wj-001 详情结果",
+    "method": "getOperation",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "details-result-1",
+      "instanceId": "devices-demo-1",
+      "operationId": "op-details-1"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "details-result-1",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-details-1",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "details",
+          "status": "succeeded",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787201000,
+          "observedRevision": 1,
+          "result": {
+            "id": "dev-wj-001",
+            "name": "WJ-Gateway-01",
+            "status": "offline",
+            "lastSeenAt": "2026-11-14T23:00:00.000Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "查看设备 dev-wj-002 详情",
+    "method": "execute",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "details-2",
+      "instanceId": "devices-demo-1",
+      "nodeId": "devices",
+      "nodeInstanceId": "devices-node-1",
+      "actionId": "details",
+      "params": {
+        "id": "dev-wj-002"
+      }
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "details-2",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-details-2",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "details",
+          "status": "running",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787200000,
+          "observedRevision": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "查询设备 dev-wj-002 详情结果",
+    "method": "getOperation",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "details-result-2",
+      "instanceId": "devices-demo-1",
+      "operationId": "op-details-2"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "details-result-2",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-details-2",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "details",
+          "status": "succeeded",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787201000,
+          "observedRevision": 1,
+          "result": {
+            "id": "dev-wj-002",
+            "name": "Factory-WJ-Sensor-02",
+            "status": "offline",
+            "lastSeenAt": "2026-11-13T00:00:00.000Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "删除请求等待可信确认",
+    "method": "execute",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "delete",
+      "instanceId": "devices-demo-1",
+      "nodeId": "devices",
+      "nodeInstanceId": "devices-node-1",
+      "actionId": "delete",
+      "params": {
+        "id": "dev-wj-001"
+      },
+      "expectedRevision": 1,
+      "idempotencyKey": "delete-dev-wj-001"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "delete",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-delete",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "delete",
+          "status": "pending_approval",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787200000,
+          "observedRevision": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "由宿主确认，不能作为 Agent 请求发送",
+    "source": "trusted-host",
+    "confirmation": {
+      "session": {
+        "id": "authenticated-session-1",
+        "subject": "test-operator",
+        "expiresAt": 1794790800000
+      },
+      "operationId": "op-delete",
+      "nodeId": "devices",
+      "nodeInstanceId": "devices-node-1",
+      "actionId": "delete",
+      "params": {
+        "id": "dev-wj-001"
+      },
+      "expectedRevision": 1,
+      "idempotencyKey": "delete-dev-wj-001",
+      "expiresAt": 1794787260000
+    },
+    "decision": true
+  },
+  {
+    "name": "查询确认后的删除结果",
+    "method": "getOperation",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "delete-result",
+      "instanceId": "devices-demo-1",
+      "operationId": "op-delete"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "delete-result",
+      "instanceId": "devices-demo-1",
+      "revision": 2,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-delete",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "delete",
+          "status": "succeeded",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787201000,
+          "observedRevision": 2,
+          "result": {
+            "deletedId": "dev-wj-001"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "读取已观察到的设备变化",
+    "method": "changes",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "updates",
+      "instanceId": "devices-demo-1",
+      "cursor": {
+        "instanceId": "devices-demo-1",
+        "revision": 1,
+        "scopeVersion": 1
+      }
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "updates",
+      "instanceId": "devices-demo-1",
+      "revision": 2,
+      "ok": true,
+      "data": {
+        "batches": [
+          {
+            "revision": 2,
+            "events": [
+              {
+                "type": "updated",
+                "node": {
+                  "id": "devices",
+                  "instanceId": "devices-node-1",
+                  "role": "collection",
+                  "description": "测试设备列表",
+                  "available": true,
+                  "actions": [
+                    {
+                      "id": "search",
+                      "description": "按名称、在线状态和离线小时数查询设备",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "nameContains": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "online",
+                              "offline"
+                            ]
+                          },
+                          "offlineHoursGreaterThan": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "nameContains",
+                          "status",
+                          "offlineHoursGreaterThan"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "resultSchema": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "enum": [
+                                "online",
+                                "offline"
+                              ]
+                            },
+                            "lastSeenAt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "status",
+                            "lastSeenAt"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "sideEffect": false
+                    },
+                    {
+                      "id": "details",
+                      "description": "按唯一设备 ID 查看详情",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "resultSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "online",
+                              "offline"
+                            ]
+                          },
+                          "lastSeenAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "status",
+                          "lastSeenAt"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "sideEffect": false
+                    },
+                    {
+                      "id": "delete",
+                      "description": "删除单台设备；执行前需要可信用户确认",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "resultSchema": {
+                        "type": "object",
+                        "properties": {
+                          "deletedId": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "deletedId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "sideEffect": true,
+                      "requiresApproval": true,
+                      "requiresRevision": true
+                    }
+                  ],
+                  "state": {
+                    "count": 6,
+                    "devices": [
+                      {
+                        "id": "dev-wj-002",
+                        "name": "Factory-WJ-Sensor-02",
+                        "status": "offline",
+                        "lastSeenAt": "2026-11-13T00:00:00.000Z"
+                      },
+                      {
+                        "id": "dev-wj-boundary",
+                        "name": "WJ-Exactly-24h",
+                        "status": "offline",
+                        "lastSeenAt": "2026-11-15T00:00:00.000Z"
+                      },
+                      {
+                        "id": "dev-wj-recent",
+                        "name": "WJ-Recent",
+                        "status": "offline",
+                        "lastSeenAt": "2026-11-15T01:00:00.000Z"
+                      },
+                      {
+                        "id": "dev-wj-online",
+                        "name": "WJ-Online",
+                        "status": "online",
+                        "lastSeenAt": "2026-11-12T00:00:00.000Z"
+                      },
+                      {
+                        "id": "dev-other",
+                        "name": "AB-Gateway",
+                        "status": "offline",
+                        "lastSeenAt": "2026-11-12T00:00:00.000Z"
+                      },
+                      {
+                        "id": "dev-wj-lowercase",
+                        "name": "wj-Lowercase",
+                        "status": "offline",
+                        "lastSeenAt": "2026-11-12T00:00:00.000Z"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "cursor": {
+          "instanceId": "devices-demo-1",
+          "revision": 2,
+          "scopeVersion": 1
+        },
+        "truncated": false
+      }
+    }
+  },
+  {
+    "name": "空授权不能删除",
+    "method": "execute",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "forbidden",
+      "instanceId": "devices-demo-1",
+      "nodeId": "devices",
+      "nodeInstanceId": "devices-node-1",
+      "actionId": "delete",
+      "params": {
+        "id": "dev-wj-001"
+      },
+      "expectedRevision": 1,
+      "idempotencyKey": "delete-dev-wj-001"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "forbidden",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Access is denied."
+      }
+    }
+  },
+  {
+    "name": "模型无法自授确认",
+    "method": "execute",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "forged",
+      "instanceId": "devices-demo-1",
+      "nodeId": "devices",
+      "nodeInstanceId": "devices-node-1",
+      "actionId": "delete",
+      "params": {
+        "id": "dev-wj-001"
+      },
+      "expectedRevision": 1,
+      "idempotencyKey": "delete-dev-wj-001",
+      "confirmed": true
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "forged",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": false,
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "Request is invalid."
+      }
+    },
+    "invalidRequest": true
+  },
+  {
+    "name": "无法判断业务结果时保留操作 ID",
+    "method": "getOperation",
+    "request": {
+      "protocolVersion": "0.1",
+      "requestId": "unknown-result",
+      "instanceId": "devices-demo-1",
+      "operationId": "op-uncertain"
+    },
+    "response": {
+      "protocolVersion": "0.1",
+      "requestId": "unknown-result",
+      "instanceId": "devices-demo-1",
+      "revision": 1,
+      "ok": true,
+      "data": {
+        "operation": {
+          "id": "op-uncertain",
+          "nodeId": "devices",
+          "nodeInstanceId": "devices-node-1",
+          "actionId": "delete",
+          "status": "unknown",
+          "createdAt": 1794787200000,
+          "updatedAt": 1794787201000,
+          "observedRevision": 1,
+          "error": {
+            "code": "UNKNOWN_RESULT",
+            "message": "The business outcome is unknown."
+          }
+        }
+      }
+    }
+  }
+]

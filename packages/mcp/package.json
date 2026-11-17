@@ -1,0 +1,28 @@
+{
+  "name": "@agent-ui-runtime/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agent-ui-runtime/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ajv": "8.17.1"
+  },
+  "description": "Official MCP adapter for an authenticated Agent UI Runtime client",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  }
+}

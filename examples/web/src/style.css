@@ -1,0 +1,37 @@
+:root { font-family: system-ui, sans-serif; color: #203028; background: #f7f9f7; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1120px; padding: 40px 24px; margin: 0 auto; }
+h1 { font-size: 32px; margin: 8px 0; }
+h2 { font-size: 21px; }
+p { color: #52645a; line-height: 1.6; }
+.eyebrow { color: #1b6843; font-size: 13px; margin: 0; }
+.connection { border-block: 1px solid #ccd8cf; padding: 16px 0; margin: 28px 0; }
+summary { cursor: pointer; }
+summary span { margin-left: 20px; font-size: 13px; color: #52645a; }
+form { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin: 20px 0; }
+label { display: grid; gap: 8px; font-size: 13px; flex: 1; min-width: 160px; }
+input, select, button { font: inherit; border: 1px solid #b7c8bd; border-radius: 5px; padding: 10px 12px; background: white; color: inherit; }
+button { cursor: pointer; white-space: nowrap; }
+button[type=submit] { background: #205e3d; color: white; border-color: #205e3d; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #458bd1; outline-offset: 3px; }
+.danger { color: #a52420; }
+.section-title, .actions { display: flex; align-items: center; gap: 10px; }
+.section-title { justify-content: space-between; }
+.section-title span, footer, small { font-size: 13px; color: #64756b; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: white; font-size: 14px; }
+th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #dbe3dd; }
+th { background: #edf2ed; color: #52645a; font-weight: 500; }
+small { display: block; margin-top: 5px; }
+time { white-space: nowrap; font-size: 13px; }
+td button { padding: 6px 10px; }
+aside { margin: 24px 0; padding: 20px; background: #edf2ed; }
+dl { display: grid; grid-template-columns: 120px 1fr; gap: 8px; }
+dd { margin: 0; }
+footer { margin-top: 28px; overflow-wrap: anywhere; }
+.approval { background: white; color: inherit; border: 1px solid #b7c8bd; padding: 28px; max-width: 440px; width: calc(100% - 40px); border-radius: 8px; }
+.approval::backdrop { background: #172a2266; }
+.approval .actions { margin-top: 24px; justify-content: flex-end; }
+@media (max-width: 640px) { main { padding: 24px 16px; } h1 { font-size: 28px; } summary span { display: block; margin: 10px 0 0; } .filters button { width: 100%; } }

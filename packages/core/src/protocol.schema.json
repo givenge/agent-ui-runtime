@@ -1,0 +1,1197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:agent-ui-runtime:protocol:0.1",
+  "title": "Agent UI Runtime protocol 0.1",
+  "anyOf": [
+    {
+      "$ref": "#/definitions/describeRequest"
+    },
+    {
+      "$ref": "#/definitions/queryRequest"
+    },
+    {
+      "$ref": "#/definitions/executeRequest"
+    },
+    {
+      "$ref": "#/definitions/getOperationRequest"
+    },
+    {
+      "$ref": "#/definitions/changesRequest"
+    },
+    {
+      "$ref": "#/definitions/response"
+    }
+  ],
+  "definitions": {
+    "jsonValue": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/jsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/jsonValue"
+          }
+        }
+      ]
+    },
+    "jsonObject": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/jsonValue"
+      }
+    },
+    "jsonSchema": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/jsonObject"
+        }
+      ]
+    },
+    "app": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "cursor": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scopeVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "instanceId",
+        "revision",
+        "scopeVersion"
+      ],
+      "additionalProperties": false
+    },
+    "describeRequest": {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "const": "0.1"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "cursor": {
+          "$ref": "#/definitions/cursor"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "instanceId"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "offset"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cursor": {
+                "$ref": "#/definitions/cursor"
+              }
+            },
+            "required": [
+              "cursor"
+            ]
+          }
+        }
+      ]
+    },
+    "queryRequest": {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "const": "0.1"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "cursor": {
+          "$ref": "#/definitions/cursor"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "uniqueItems": true
+        },
+        "list": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "instanceId"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "list"
+            ],
+            "properties": {
+              "list": {}
+            }
+          },
+          "then": {
+            "required": [
+              "nodeId"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "fields"
+                  ],
+                  "properties": {
+                    "fields": {}
+                  }
+                },
+                {
+                  "required": [
+                    "offset"
+                  ],
+                  "properties": {
+                    "offset": {}
+                  }
+                },
+                {
+                  "required": [
+                    "limit"
+                  ],
+                  "properties": {
+                    "limit": {}
+                  }
+                }
+              ]
+            },
+            "properties": {
+              "nodeId": {}
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "offset"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cursor": {
+                "$ref": "#/definitions/cursor"
+              }
+            },
+            "required": [
+              "cursor"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "object",
+                "properties": {
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "offset"
+                ]
+              }
+            },
+            "required": [
+              "list"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cursor": {
+                "$ref": "#/definitions/cursor"
+              }
+            },
+            "required": [
+              "cursor"
+            ]
+          }
+        }
+      ]
+    },
+    "executeRequest": {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "const": "0.1"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeInstanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "params": {
+          "$ref": "#/definitions/jsonValue"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "instanceId",
+        "nodeId",
+        "nodeInstanceId",
+        "actionId",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "getOperationRequest": {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "const": "0.1"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "instanceId",
+        "operationId"
+      ],
+      "additionalProperties": false
+    },
+    "changesRequest": {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "const": "0.1"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "cursor": {
+          "$ref": "#/definitions/cursor"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "instanceId",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "description": {
+          "type": "string"
+        },
+        "inputSchema": {
+          "$ref": "#/definitions/jsonSchema"
+        },
+        "resultSchema": {
+          "$ref": "#/definitions/jsonSchema"
+        },
+        "sideEffect": {
+          "type": "boolean"
+        },
+        "requiresApproval": {
+          "type": "boolean"
+        },
+        "requiresRevision": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "inputSchema",
+        "resultSchema",
+        "sideEffect"
+      ],
+      "additionalProperties": false
+    },
+    "nodeDescription": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "role": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/action"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "instanceId",
+        "role",
+        "description",
+        "available",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "nodeState": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "state": {
+          "$ref": "#/definitions/jsonObject"
+        }
+      },
+      "required": [
+        "id",
+        "instanceId",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "publicNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "role": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/action"
+          }
+        },
+        "state": {
+          "$ref": "#/definitions/jsonObject"
+        }
+      },
+      "required": [
+        "id",
+        "instanceId",
+        "role",
+        "description",
+        "available",
+        "actions",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "changeEvent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "added",
+                "updated"
+              ]
+            },
+            "node": {
+              "$ref": "#/definitions/publicNode"
+            }
+          },
+          "required": [
+            "type",
+            "node"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "removed"
+            },
+            "nodeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "nodeInstanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "type",
+            "nodeId",
+            "nodeInstanceId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "changeBatch": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/changeEvent"
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_REQUEST",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "STALE_INSTANCE",
+            "CONFLICT",
+            "RESYNC_REQUIRED",
+            "UNAVAILABLE",
+            "INVALID_PARAMS",
+            "INVALID_RESULT",
+            "APPROVAL_REQUIRED",
+            "APPROVAL_DENIED",
+            "APPROVAL_EXPIRED",
+            "IDEMPOTENCY_CONFLICT",
+            "RATE_LIMITED",
+            "RESOURCE_LIMIT",
+            "RESPONSE_TOO_LARGE",
+            "BUSINESS_FAILED",
+            "UNKNOWN_RESULT",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "operation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeInstanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "status": {
+          "enum": [
+            "pending_approval",
+            "running",
+            "succeeded",
+            "failed",
+            "unknown"
+          ]
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "number"
+        },
+        "observedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "result": {
+          "$ref": "#/definitions/jsonValue"
+        },
+        "error": {
+          "$ref": "#/definitions/error"
+        }
+      },
+      "required": [
+        "id",
+        "nodeId",
+        "nodeInstanceId",
+        "actionId",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "observedRevision"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "succeeded"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "result"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {}
+              }
+            },
+            "properties": {
+              "result": {}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "failed",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ],
+            "not": {
+              "required": [
+                "result"
+              ],
+              "properties": {
+                "result": {}
+              }
+            },
+            "properties": {
+              "error": {}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending_approval",
+                  "running"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "result"
+                  ],
+                  "properties": {
+                    "result": {}
+                  }
+                },
+                {
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {}
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "describeData": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "$ref": "#/definitions/app"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nodeDescription"
+          }
+        },
+        "cursor": {
+          "$ref": "#/definitions/cursor"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "nextOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "app",
+        "nodes",
+        "cursor",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "queryData": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nodeState"
+          }
+        },
+        "cursor": {
+          "$ref": "#/definitions/cursor"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "nextOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "page": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "nextOffset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "field",
+            "offset",
+            "total"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "nodes",
+        "cursor",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "operationData": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "$ref": "#/definitions/operation"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    "changesData": {
+      "type": "object",
+      "properties": {
+        "batches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/changeBatch"
+          }
+        },
+        "cursor": {
+          "$ref": "#/definitions/cursor"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "batches",
+        "cursor",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "const": "0.1"
+            },
+            "requestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "instanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "ok": {
+              "const": true
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/describeData"
+                },
+                {
+                  "$ref": "#/definitions/queryData"
+                },
+                {
+                  "$ref": "#/definitions/operationData"
+                },
+                {
+                  "$ref": "#/definitions/changesData"
+                }
+              ]
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "instanceId",
+            "revision",
+            "ok",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "const": "0.1"
+            },
+            "requestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "instanceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "ok": {
+              "const": false
+            },
+            "error": {
+              "$ref": "#/definitions/error"
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "instanceId",
+            "revision",
+            "ok",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expiresAt": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "confirmationRequest": {
+      "type": "object",
+      "properties": {
+        "session": {
+          "$ref": "#/definitions/session"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "nodeInstanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "params": {
+          "$ref": "#/definitions/jsonValue"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expiresAt": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "session",
+        "operationId",
+        "nodeId",
+        "nodeInstanceId",
+        "actionId",
+        "params",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

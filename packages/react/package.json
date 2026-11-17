@@ -1,0 +1,30 @@
+{
+  "name": "@agent-ui-runtime/react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agent-ui-runtime/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.2.0"
+  },
+  "description": "React lifecycle and committed-state bindings for Agent UI Runtime",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  }
+}

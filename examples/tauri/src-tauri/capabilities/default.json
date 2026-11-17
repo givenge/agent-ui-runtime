@@ -1,0 +1,6 @@
+{
+  "identifier": "device-window",
+  "description": "Only the device window can use the fixed native Runtime bridge.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-snapshot", "allow-connect", "allow-respond", "allow-confirm", "allow-remove", "allow-remove-human"]
+}

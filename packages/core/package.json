@@ -1,0 +1,27 @@
+{
+  "name": "@agent-ui-runtime/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./protocol.schema.json": "./dist/protocol.schema.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "ajv": "8.17.1"
+  },
+  "description": "Explicit semantic nodes, authorized state and controlled actions for agents",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  }
+}

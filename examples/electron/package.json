@@ -1,0 +1,6 @@
+{
+  "name": "agent-ui-runtime-electron-demo",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs"
+}
